@@ -1,4 +1,4 @@
-use teloxide::utils::command::{self, BotCommands};
+use teloxide::utils::command::{BotCommands};
 
 #[derive(BotCommands, Clone)]
 #[command(rename_rule = "lowercase", description = "all the commands :")]
@@ -16,5 +16,8 @@ pub enum Command {
     Send(String),
 
     #[command(description = "return all the commands")]
-    Help
+    Help,
+
+    #[command(description = "return infos of the model")]
+    Infos(String)
 }
