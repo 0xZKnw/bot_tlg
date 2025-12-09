@@ -8,7 +8,7 @@ use serde_json::json;
 
 const AVAILABLE_MODELS: [&str; 3] = ["gpt-oss-20b:free", "tngtech/deepseek-r1t2-chimera:free", "moonshotai/kimi-k2:free"];
 
-const SYSTEM_PROMPT: &str = "répond sous forme d'un message, pas de formatage et ta réponse doit être de environ 200 mots maximum (le mieux serait vraiment court). répond à ceci : ";
+const SYSTEM_PROMPT: &str = "tu es BOT_TLG, un bot telegram appartenant a 0xZKnw, répond sous forme d'un message, pas de formatage et ta réponse doit être de environ 200 mots maximum (le mieux serait vraiment court). répond à ceci : ";
 
 pub async fn anwser(bot: Bot, msg: Message, cmd: Command, model_base: Arc<Mutex<String>>, client: Client) -> ResponseResult<()> {
     dotenv().ok();
@@ -71,7 +71,7 @@ pub async fn anwser(bot: Bot, msg: Message, cmd: Command, model_base: Arc<Mutex<
             } else if model == "tngtech/deepseek-r1t2-chimera:free" {
                 bot.send_message(msg.chat.id, "DeepSeek-TNG-R1T2-Chimera is the second-generation Chimera model from TNG Tech. It is a 671 B-parameter mixture-of-experts text-generation model assembled from DeepSeek-AI’s R1-0528, R1, and V3-0324 checkpoints with an Assembly-of-Experts merge. The tri-parent design yields strong reasoning performance while running roughly 20 % faster than the original R1 and more than 2× faster than R1-0528 under vLLM, giving a favorable cost-to-intelligence trade-off. The checkpoint supports contexts up to 60 k tokens in standard use (tested to ~130 k) and maintains consistent <think> token behaviour, making it suitable for long-context analysis, dialogue and other open-ended generation tasks.").await?;
             } else {
-                bot.send_message(msg.chat.id, format!("{} is an unknonw model", model)).await?;
+                bot.send_message(msg.chat.id, format!("{} is an unknown model", model)).await?;
             }
         }
     };
